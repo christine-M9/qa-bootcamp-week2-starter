@@ -4,16 +4,19 @@ import { Page, Locator } from '@playwright/test';
 export class CartPage {
   readonly page: Page;
   readonly cartLink: Locator;
+  readonly cartCount: Locator;
 
   constructor(page: Page) {
     this.page = page;
     this.cartLink = page.getByRole('link', { name: 'cart' });
+    // The number on the cart icon in the top menu.
+    this.cartCount = page.locator('[data-test="cart-quantity"]');
   }
 
   // Open the cart from the cart icon in the top menu.
+  // The test checks the URL, so there is no hidden check here.
   async open() {
     await this.cartLink.click();
-    await this.page.waitForURL('**/checkout');
   }
 
   quantityOf(productName: string): Locator {
