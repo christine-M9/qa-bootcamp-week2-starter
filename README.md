@@ -34,7 +34,7 @@ cd qa-bootcamp-week2-starter
    npm test
    ```
 
-   You should see `10 passed`.
+   All tests should pass. The summary line at the end says how many ran, for example `10 passed`.
 
 ## What the suite tests
 
