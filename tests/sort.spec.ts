@@ -53,9 +53,5 @@ test('sort products by price in ascending order', async ({ page }) => {
     Number(price.replace(/[^0-9.]/g, ''))
   );
 
-  const isSorted = prices.every(
-    (price, index) => index === 0 || prices[index - 1] <= price
-  );
-
-  expect(isSorted).toBe(true);
+  expect(prices).toEqual([...prices].sort((a, b) => a - b));
 });
